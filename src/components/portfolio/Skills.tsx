@@ -2,6 +2,7 @@
 
 import { Corners, Section, SectionHeader, Tag } from "./hud";
 import { Reveal } from "./Reveal";
+import { D } from "./DecodeText";
 import { skillGroups } from "./data";
 
 export function Skills() {
@@ -27,7 +28,7 @@ export function Skills() {
             <Corners />
             <div className="flex items-center justify-between border-b border-line p-4 md:p-5">
               <span className="type-wide font-display text-sm font-bold uppercase tracking-[0.14em] text-fog">
-                {g.title}
+                <D text={g.title} delay={i * 60} />
               </span>
               <Tag>{g.id}</Tag>
             </div>
@@ -41,12 +42,12 @@ export function Skills() {
                 >
                   <span
                     aria-hidden
-                    className="font-mono text-[10px] text-fog-faint transition-colors group-hover/row:text-ember"
+                    className="font-mono text-[10px] text-fog-faint transition-colors group-hover/row:text-cryo"
                   >
                     +
                   </span>
                   <span className="text-[13px] text-fog-dim transition-colors group-hover/row:text-fog">
-                    {item}
+                    <D text={item} delay={i * 60 + 80 + j * 40} />
                   </span>
                 </li>
               ))}
@@ -58,12 +59,11 @@ export function Skills() {
       <Reveal delay={140} className="mt-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border border-line bg-panel px-5 py-4">
           <span className="font-mono text-[10px] tracking-[0.24em] text-fog-faint">
-            *ARSENAL MAINTAINED VIA DAILY PRODUCTION USE — SEE MISSION LOG FOR
-            FIELD RECORDS
+            <D text="*ARSENAL MAINTAINED VIA DAILY PRODUCTION USE — SEE MISSION LOG FOR FIELD RECORDS" />
           </span>
-          <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-ember">
-            <span className="anim-pulse-dot block h-1.5 w-1.5 rounded-full bg-ember" />
-            LOADOUT ACTIVE
+          <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-cryo">
+            <span className="anim-pulse-dot block h-1.5 w-1.5 rounded-full bg-cryo" />
+            <D text="LOADOUT ACTIVE" delay={140} />
           </span>
         </div>
       </Reveal>

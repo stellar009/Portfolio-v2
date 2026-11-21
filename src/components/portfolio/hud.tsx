@@ -1,11 +1,11 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
-import { DecodeText } from "./DecodeText";
+import { D } from "./DecodeText";
 import { Reveal } from "./Reveal";
 
 /** L-shaped corner brackets pinned to the parent (parent must be relative). */
 export function Corners({
-  color = "border-ember",
+  color = "border-cryo",
   offset = true,
 }: {
   color?: string;
@@ -48,29 +48,29 @@ export function RegMarks({ className }: { className?: string }) {
 /** Small filled data tag, e.g. 001 / M-01. */
 export function Tag({
   children,
-  variant = "ember",
+  variant = "cryo",
 }: {
   children: ReactNode;
-  variant?: "ember" | "fog" | "outline";
+  variant?: "cryo" | "fog" | "outline";
 }) {
   return (
     <span
       className={clsx(
         "inline-block px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none tracking-widest",
-        variant === "ember" && "bg-ember text-ink",
+        variant === "cryo" && "bg-cryo text-ink",
         variant === "fog" && "bg-fog text-ink",
         variant === "outline" && "border border-line-strong text-fog-dim"
       )}
     >
-      {children}
+      {typeof children === "string" ? <D text={children} /> : children}
     </span>
   );
 }
 
-/** Amber ▶ marker used across bullet rows. */
+/** Cryo ▶ marker used across bullet rows. */
 export function Chevron() {
   return (
-    <span aria-hidden className="mt-[3px] shrink-0 font-mono text-[10px] leading-snug text-ember">
+    <span aria-hidden className="mt-[3px] shrink-0 font-mono text-[10px] leading-snug text-cryo">
       ▶
     </span>
   );
@@ -95,7 +95,7 @@ export function CrossMark({ className }: { className?: string }) {
 export function Divider({ marks = true }: { marks?: boolean }) {
   return (
     <div className="relative flex items-center gap-3 py-2" aria-hidden>
-      <span className="h-px w-14 bg-ember" />
+      <span className="h-px w-14 bg-cryo" />
       <span className="h-px w-6 bg-fog/40" />
       <span className="h-px flex-1 bg-line" />
       {marks && <RegMarks />}
@@ -119,23 +119,25 @@ export function SectionHeader({
 }) {
   return (
     <Reveal className="mb-10 md:mb-14">
-      <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-ember">
-        <span>{index}</span>
-        <span className="h-px w-10 bg-ember/70" />
-        <span className="text-fog-dim">{code}</span>
+      <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-cryo">
+        <D text={index} />
+        <span className="h-px w-10 bg-cryo/70" />
+        <D text={code} className="text-fog-dim" />
       </div>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <h2 className="type-display font-display text-4xl font-black uppercase leading-none tracking-tight text-fog md:text-6xl">
-          <DecodeText text={title} />
+          <D text={title} />
         </h2>
         <div className="flex items-center gap-3 pb-1">
-          <span className="font-mono text-[11px] tracking-widest text-fog-dim">
-            [ {bracket} ]
-          </span>
+          <D
+            text={`[ ${bracket} ]`}
+            className="font-mono text-[11px] tracking-widest text-fog-dim"
+          />
           {note && (
-            <span className="font-mono text-[10px] tracking-widest text-ember">
-              ▶ {note}
-            </span>
+            <D
+              text={`▶ ${note}`}
+              className="font-mono text-[10px] tracking-widest text-cryo"
+            />
           )}
         </div>
       </div>

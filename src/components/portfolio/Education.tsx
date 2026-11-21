@@ -3,6 +3,7 @@
 import { Award, GraduationCap } from "lucide-react";
 import { Corners, Section, SectionHeader, Tag } from "./hud";
 import { Reveal } from "./Reveal";
+import { D } from "./DecodeText";
 import { certification, education } from "./data";
 
 export function Education() {
@@ -28,29 +29,32 @@ export function Education() {
               <div className="flex flex-col items-end gap-1.5">
                 <Tag variant="outline">T-01</Tag>
                 <span className="font-mono text-[10px] tracking-[0.2em] text-fog-faint">
-                  {education.period}
+                  <D text={education.period} delay={120} />
                 </span>
               </div>
             </div>
 
             <h3 className="type-display mt-6 font-display text-2xl font-black uppercase leading-tight tracking-tight text-fog md:text-3xl">
-              {education.degree}
+              <D text={education.degree} delay={160} />
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-fog-dim">
-              {education.school} — {education.place}
+              <D
+                text={`${education.school} — ${education.place}`}
+                delay={220}
+              />
             </p>
 
             <div className="mt-7 flex items-end justify-between border-t border-line pt-5">
               <div>
                 <span className="font-mono text-[10px] tracking-[0.3em] text-fog-faint">
-                  FINAL SCORE
+                  <D text="FINAL SCORE" delay={260} />
                 </span>
-                <div className="mt-1 font-mono text-3xl font-bold tracking-tight text-ember">
-                  {education.score}
+                <div className="mt-1 font-mono text-3xl font-bold tracking-tight text-cryo">
+                  <D text={education.score} delay={320} />
                 </div>
               </div>
               <span className="font-mono text-[9px] tracking-[0.24em] text-fog-faint">
-                CGPA SCALE / 10
+                <D text="CGPA SCALE / 10" delay={380} />
               </span>
             </div>
           </div>
@@ -59,25 +63,25 @@ export function Education() {
         {/* certification */}
         <Reveal delay={120} className="relative border border-line bg-panel">
           <Corners />
-          <div className="hatch-ember h-2 w-full border-b border-line" aria-hidden />
+          <div className="hatch-cryo h-2 w-full border-b border-line" aria-hidden />
           <div className="p-6 md:p-8">
             <div className="flex items-start justify-between">
-              <span className="flex h-11 w-11 items-center justify-center border border-ember/50 text-ember">
+              <span className="flex h-11 w-11 items-center justify-center border border-cryo/50 text-cryo">
                 <Award size={20} strokeWidth={1.5} />
               </span>
               <div className="flex flex-col items-end gap-1.5">
                 <Tag>CERT-01</Tag>
                 <span className="font-mono text-[10px] tracking-[0.2em] text-fog-faint">
-                  ISSUED {certification.issued}
+                  <D text={`ISSUED ${certification.issued}`} delay={120} />
                 </span>
               </div>
             </div>
 
             <h3 className="type-display mt-6 font-display text-2xl font-black uppercase leading-tight tracking-tight text-fog md:text-3xl">
-              {certification.title}
+              <D text={certification.title} delay={160} />
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-fog-dim">
-              {certification.issuer}
+              <D text={certification.issuer} delay={220} />
             </p>
 
             <div className="mt-7 border-t border-line pt-5">
@@ -86,9 +90,11 @@ export function Education() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-label="VERIFY"
-                className="group/verify inline-flex items-center justify-between gap-6 border border-line-strong px-4 py-3 font-mono text-[11px] font-bold tracking-[0.18em] text-fog-dim transition-colors hover:border-ember hover:text-ember"
+                className="group/verify inline-flex items-center justify-between gap-6 border border-line-strong px-4 py-3 font-mono text-[11px] font-bold tracking-[0.18em] text-fog-dim transition-colors hover:border-cryo hover:text-cryo"
               >
-                <span>▶ VERIFY CREDENTIAL — CREDLY</span>
+                <span>
+                  <D text="▶ VERIFY CREDENTIAL — CREDLY" delay={260} />
+                </span>
                 <span aria-hidden className="transition-transform group-hover/verify:translate-x-1">
                   ↗
                 </span>

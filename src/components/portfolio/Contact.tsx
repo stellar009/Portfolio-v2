@@ -2,7 +2,7 @@
 
 import { Corners, Section, SectionHeader } from "./hud";
 import { Reveal } from "./Reveal";
-import { DecodeText } from "./DecodeText";
+import { D } from "./DecodeText";
 import { operative } from "./data";
 
 export function Contact() {
@@ -18,8 +18,12 @@ export function Contact() {
 
       <Reveal>
         <p className="type-display max-w-3xl font-display text-2xl font-black uppercase leading-tight tracking-tight md:text-4xl">
-          <span className="text-fog">GOT A GAME TO BUILD? </span>
-          <span className="text-outline-ember">OPEN A CHANNEL.</span>
+          <D
+            segs={[
+              { text: "GOT A GAME TO BUILD? ", className: "text-fog" },
+              { text: "OPEN A CHANNEL.", className: "text-outline-cryo" },
+            ]}
+          />
         </p>
       </Reveal>
 
@@ -35,15 +39,15 @@ export function Contact() {
             >
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="font-mono text-[10px] tracking-[0.3em] text-fog-faint">
-                  {`001 // EMAIL — PRIMARY CHANNEL`}
+                  <D text={`001 // EMAIL — PRIMARY CHANNEL`} />
                 </span>
-                <span className="truncate font-mono text-sm font-bold tracking-wide text-fog transition-colors group-hover/row:text-ember md:text-base">
-                  {operative.email}
+                <span className="truncate font-mono text-sm font-bold tracking-wide text-fog transition-colors group-hover/row:text-cryo md:text-base">
+                  <D text={operative.email} delay={80} />
                 </span>
               </span>
               <span
                 aria-hidden
-                className="font-mono text-lg text-fog-faint transition-all group-hover/row:translate-x-1 group-hover/row:text-ember"
+                className="font-mono text-lg text-fog-faint transition-all group-hover/row:translate-x-1 group-hover/row:text-cryo"
               >
                 ↗
               </span>
@@ -56,15 +60,15 @@ export function Contact() {
             >
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="font-mono text-[10px] tracking-[0.3em] text-fog-faint">
-                  {`002 // PHONE — DIRECT LINE`}
+                  <D text={`002 // PHONE — DIRECT LINE`} />
                 </span>
-                <span className="font-mono text-sm font-bold tracking-wide text-fog transition-colors group-hover/row:text-ember md:text-base">
-                  {operative.phoneDisplay}
+                <span className="font-mono text-sm font-bold tracking-wide text-fog transition-colors group-hover/row:text-cryo md:text-base">
+                  <D text={operative.phoneDisplay} delay={80} />
                 </span>
               </span>
               <span
                 aria-hidden
-                className="font-mono text-lg text-fog-faint transition-all group-hover/row:translate-x-1 group-hover/row:text-ember"
+                className="font-mono text-lg text-fog-faint transition-all group-hover/row:translate-x-1 group-hover/row:text-cryo"
               >
                 ↗
               </span>
@@ -85,15 +89,15 @@ export function Contact() {
                 >
                   <span className="flex min-w-0 flex-col gap-1">
                     <span className="font-mono text-[10px] tracking-[0.3em] text-fog-faint">
-                      {`00${i + 3} // ${link.label}`}
+                      <D text={`00${i + 3} // ${link.label}`} delay={i * 60} />
                     </span>
-                    <span className="truncate font-mono text-sm font-bold tracking-wide text-fog transition-colors group-hover/row:text-ember md:text-base">
-                      {link.value}
+                    <span className="truncate font-mono text-sm font-bold tracking-wide text-fog transition-colors group-hover/row:text-cryo md:text-base">
+                      <D text={link.value} delay={80 + i * 60} />
                     </span>
                   </span>
                   <span
                     aria-hidden
-                    className="font-mono text-lg text-fog-faint transition-all group-hover/row:translate-x-1 group-hover/row:text-ember"
+                    className="font-mono text-lg text-fog-faint transition-all group-hover/row:translate-x-1 group-hover/row:text-cryo"
                   >
                     ↗
                   </span>
@@ -105,37 +109,42 @@ export function Contact() {
         {/* status panel */}
         <Reveal delay={120} className="relative border border-line bg-panel">
           <Corners />
-          <div className="hatch-ember h-2 w-full border-b border-line" aria-hidden />
+          <div className="hatch-cryo h-2 w-full border-b border-line" aria-hidden />
           <div className="flex h-[calc(100%-8px)] flex-col justify-between p-6 md:p-7">
             <div>
               <span className="font-mono text-[10px] tracking-[0.3em] text-fog-faint">
-                CHANNEL STATUS
+                <D text="CHANNEL STATUS" />
               </span>
               <div className="mt-4 flex items-center gap-3">
-                <span className="anim-pulse-dot block h-2 w-2 rounded-full bg-ember" />
+                <span className="anim-pulse-dot block h-2 w-2 rounded-full bg-cryo" />
                 <span className="font-mono text-sm font-bold tracking-[0.2em] text-fog">
-                  ALL CHANNELS ONLINE
+                  <D text="ALL CHANNELS ONLINE" delay={100} />
                 </span>
               </div>
               <p className="mt-5 text-[13px] leading-relaxed text-fog-dim">
-                Currently seeking an entry-level Unity developer role. Mission
-                log, arsenal, and full resume are attached above — direct
-                lines are open for inquiries.
+                <D
+                  text="Currently seeking an entry-level Unity developer role. Mission log, arsenal, and full resume are attached above — direct lines are open for inquiries."
+                  delay={180}
+                />
               </p>
             </div>
 
             <div className="mt-8 border-t border-line pt-5">
               <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-fog-faint">
-                <span>OPERATOR</span>
-                <span className="text-ember">{operative.handle}</span>
+                <D text="OPERATOR" />
+                <span className="text-cryo">
+                  <D text={operative.handle} delay={80} />
+                </span>
               </div>
               <div className="mt-2 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-fog-faint">
-                <span>ROLE TARGET</span>
-                <span>UNITY DEVELOPER — ENTRY LEVEL</span>
+                <D text="ROLE TARGET" delay={120} />
+                <D text="UNITY DEVELOPER — ENTRY LEVEL" delay={160} />
               </div>
               <div className="mt-2 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-fog-faint">
-                <span>SIGNAL</span>
-                <span className="text-ember">● STRONG</span>
+                <D text="SIGNAL" delay={200} />
+                <span className="text-cryo">
+                  <D text="● STRONG" delay={240} />
+                </span>
               </div>
             </div>
           </div>
@@ -144,8 +153,12 @@ export function Contact() {
 
       <Reveal className="mt-8">
         <p className="font-mono text-[10px] tracking-[0.24em] text-fog-faint">
-          <span className="text-ember">*</span> FASTEST RESPONSE — EMAIL WITH
-          ROLE DETAILS ATTACHED
+          <D
+            segs={[
+              { text: "*", className: "text-cryo" },
+              { text: " FASTEST RESPONSE — EMAIL WITH ROLE DETAILS ATTACHED" },
+            ]}
+          />
         </p>
       </Reveal>
     </Section>

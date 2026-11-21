@@ -7,7 +7,7 @@ export const operative = {
   email: "dheeraj32vi@gmail.com",
   phoneDisplay: "+91 91378 90170",
   phoneHref: "tel:+919137890170",
-  resumePdf: "/Dheeraj_Vishwakarma_Resume.pdf",
+  resumePdf: "/Dheeraj_Vishwakarma_Resume_GameDeveloper.pdf",
   links: [
     {
       id: "gh",
@@ -290,8 +290,9 @@ export const navItems = [
 ];
 
 export const bootLines = [
-  "> BOOTING STELLAR009 TERMINAL — BUILD 2.0.26",
+  "> BOOTING STELLAR009 TERMINAL — BUILD 2.1.0",
   "> LOADING RENDER PIPELINES ... URP / HDRP",
+  "> THEME PROFILE LOADED — CRYO / AZURE R6",
   "> CALIBRATING HUD ELEMENTS",
   "> RETRIEVING MISSION LOG [3 FILES]",
   "> ACCESS GRANTED — WELCOME, OPERATOR",

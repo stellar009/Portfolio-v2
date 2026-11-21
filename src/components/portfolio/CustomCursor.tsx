@@ -3,17 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Endfield-style targeting reticle cursor.
- * - amber center dot + crosshair ticks, lerp-smoothed
- * - rotating dashed ring appears over interactive elements
+ * Orbital diamond cursor — cryo theme.
+ * - center dot + outlined diamond, lerp-smoothed, with a lagging ghost dot
+ * - two counter-rotating orbital arcs (SVG)
+ * - corner brackets snap in and the diamond expands over interactive
+ *   elements; contracts on press
  * - optional mono label via data-cursor-label on hovered elements
  * - desktop (pointer:fine) only; native cursor restored elsewhere
  */
 export function CustomCursor() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
   const reticleRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const trailRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string | null>(null);
 
@@ -30,10 +31,12 @@ export function CustomCursor() {
     let ty = window.innerHeight / 2;
     let x = tx;
     let y = ty;
+    let gx = tx;
+    let gy = ty;
     let scale = 1;
     let targetScale = 1;
     let visible = false;
-    let down = false;
+    let hot = false;
     let raf = 0;
 
     const onMove = (e: MouseEvent) => {
@@ -41,48 +44,46 @@ export function CustomCursor() {
       ty = e.clientY;
       if (!visible) {
         visible = true;
-        if (dotRef.current) dotRef.current.style.opacity = "1";
-        if (reticleRef.current) reticleRef.current.style.opacity = "1";
+        root.classList.add("is-on");
       }
     };
 
     const onLeave = () => {
       visible = false;
-      if (dotRef.current) dotRef.current.style.opacity = "0";
-      if (reticleRef.current) reticleRef.current.style.opacity = "0";
+      root.classList.remove("is-on");
     };
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const hit = target?.closest("a, button, [data-cursor]") ?? null;
-      targetScale = hit ? 1.65 : 1;
+      const nextHot = !!hit;
+      if (nextHot !== hot) {
+        hot = nextHot;
+        root.classList.toggle("is-hot", hot);
+      }
+      targetScale = hot ? 1.55 : 1;
       const nextLabel = hit?.getAttribute("data-cursor-label") ?? null;
       setLabel((prev) => (prev === nextLabel ? prev : nextLabel));
     };
 
-    const onDown = () => {
-      down = true;
-    };
-    const onUp = () => {
-      down = false;
-    };
+    const onDown = () => root.classList.add("is-down");
+    const onUp = () => root.classList.remove("is-down");
 
     const tick = () => {
-      x += (tx - x) * 0.22;
-      y += (ty - y) * 0.22;
-      scale += (targetScale * (down ? 0.82 : 1) - scale) * 0.18;
-      const transform = `translate3d(${x}px, ${y}px, 0)`;
+      x += (tx - x) * 0.24;
+      y += (ty - y) * 0.24;
+      gx += (tx - gx) * 0.11;
+      gy += (ty - gy) * 0.11;
+      scale += (targetScale - scale) * 0.16;
+      const t = `translate3d(${x}px, ${y}px, 0)`;
       if (reticleRef.current) {
-        reticleRef.current.style.transform = `${transform} scale(${scale.toFixed(3)})`;
+        reticleRef.current.style.transform = `${t} scale(${scale.toFixed(3)})`;
       }
-      if (dotRef.current) {
-        dotRef.current.style.transform = transform;
-      }
-      if (ringRef.current) {
-        ringRef.current.style.opacity = targetScale > 1.2 ? "1" : "0";
+      if (trailRef.current) {
+        trailRef.current.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
       }
       if (labelRef.current) {
-        labelRef.current.style.transform = `translate3d(${x + 22}px, ${y + 16}px, 0)`;
+        labelRef.current.style.transform = `translate3d(${x + 24}px, ${y + 20}px, 0)`;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -110,42 +111,65 @@ export function CustomCursor() {
       aria-hidden
       ref={rootRef}
       style={{ display: "none" }}
-      className="pointer-events-none fixed inset-0 z-[9999]"
+      className="cursor-root pointer-events-none fixed inset-0 z-[9999] opacity-0 transition-opacity duration-200"
     >
-      {/* reticle: crosshair ticks box */}
+      {/* ghost trail */}
+      <div
+        ref={trailRef}
+        className="absolute left-0 top-0 will-change-transform"
+      >
+        <div className="-ml-[2px] -mt-[2px] h-[4px] w-[4px] bg-cryo/60" />
+      </div>
+
+      {/* orbital reticle */}
       <div
         ref={reticleRef}
-        className="absolute left-0 top-0 opacity-0 transition-opacity duration-200 will-change-transform"
+        className="absolute left-0 top-0 will-change-transform"
       >
-        <div className="relative -ml-[15px] -mt-[15px] h-[30px] w-[30px]">
-          <span className="absolute left-1/2 top-0 h-[7px] w-px -translate-x-1/2 bg-ember" />
-          <span className="absolute bottom-0 left-1/2 h-[7px] w-px -translate-x-1/2 bg-ember" />
-          <span className="absolute left-0 top-1/2 h-px w-[7px] -translate-y-1/2 bg-ember" />
-          <span className="absolute right-0 top-1/2 h-px w-[7px] -translate-y-1/2 bg-ember" />
-          <span className="absolute left-1/2 top-1/2 h-[9px] w-px -translate-x-1/2 -translate-y-1/2 bg-ember/35" />
-          <span className="absolute left-1/2 top-1/2 h-px w-[9px] -translate-x-1/2 -translate-y-1/2 bg-ember/35" />
-          {/* corner brackets around the reticle */}
-          <span className="absolute -left-[5px] -top-[5px] h-[5px] w-[5px] border-l border-t border-fog/50" />
-          <span className="absolute -right-[5px] -top-[5px] h-[5px] w-[5px] border-r border-t border-fog/50" />
-          <span className="absolute -bottom-[5px] -left-[5px] h-[5px] w-[5px] border-b border-l border-fog/50" />
-          <span className="absolute -bottom-[5px] -right-[5px] h-[5px] w-[5px] border-b border-r border-fog/50" />
+        <div className="relative -ml-[19px] -mt-[19px] h-[38px] w-[38px]">
+          {/* outer orbital arc */}
+          <svg
+            className="anim-orbit cur-orbit absolute inset-0 h-full w-full"
+            viewBox="0 0 38 38"
+          >
+            <circle
+              cx="19"
+              cy="19"
+              r="16.5"
+              fill="none"
+              stroke="var(--color-cryo)"
+              strokeWidth="1.1"
+              strokeDasharray="50 16 10 28"
+              strokeLinecap="round"
+            />
+          </svg>
+          {/* inner counter-rotating arc */}
+          <svg
+            className="anim-orbit-rev cur-orbit absolute left-[6px] top-[6px] h-[26px] w-[26px]"
+            viewBox="0 0 26 26"
+          >
+            <circle
+              cx="13"
+              cy="13"
+              r="11.5"
+              fill="none"
+              stroke="var(--color-cryo)"
+              strokeWidth="0.9"
+              strokeDasharray="7 29"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+          </svg>
+          {/* diamond core */}
+          <div className="cur-diamond absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-cryo" />
+          {/* center dot */}
+          <div className="absolute left-1/2 top-1/2 h-[3px] w-[3px] -translate-x-1/2 -translate-y-1/2 bg-cryo-bright" />
+          {/* corner brackets — hover state */}
+          <span className="cur-bracket absolute -left-[3px] -top-[3px] h-[6px] w-[6px] border-l border-t border-cryo" />
+          <span className="cur-bracket absolute -right-[3px] -top-[3px] h-[6px] w-[6px] border-r border-t border-cryo" />
+          <span className="cur-bracket absolute -bottom-[3px] -left-[3px] h-[6px] w-[6px] border-b border-l border-cryo" />
+          <span className="cur-bracket absolute -bottom-[3px] -right-[3px] h-[6px] w-[6px] border-b border-r border-cryo" />
         </div>
-      </div>
-
-      {/* center dot */}
-      <div
-        ref={dotRef}
-        className="absolute left-0 top-0 opacity-0 transition-opacity duration-200 will-change-transform"
-      >
-        <div className="-ml-[2.5px] -mt-[2.5px] h-[5px] w-[5px] bg-ember" />
-      </div>
-
-      {/* hover ring */}
-      <div
-        ref={ringRef}
-        className="anim-spin-slow absolute left-0 top-0 opacity-0 transition-opacity duration-200 will-change-transform"
-      >
-        <div className="-ml-[21px] -mt-[21px] h-[42px] w-[42px] rounded-full border border-dashed border-ember/70" />
       </div>
 
       {/* contextual label */}
@@ -154,7 +178,7 @@ export function CustomCursor() {
           ref={labelRef}
           className="absolute left-0 top-0 will-change-transform"
         >
-          <span className="border border-ember/50 bg-ink/90 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.2em] text-ember">
+          <span className="border border-cryo/50 bg-ink/90 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.2em] text-cryo">
             {label}
           </span>
         </div>

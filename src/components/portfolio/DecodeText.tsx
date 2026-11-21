@@ -1,81 +1,91 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import {
+  createDecodeItem,
+  destroyDecodeItem,
+  updateDecodeItem,
+  type DecodeItem,
+  type DecodeSeg,
+  type GlyphSet,
+} from "./decode-manager";
 
-const GLYPHS = "█▓▒░<>/\\#[]*+=·:;01";
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
- * Terminal decode/scramble reveal for headings.
- * Runs once when the element scrolls into view.
+ * Universal decode/scramble text. Every string on the site loads the way
+ * the headers do: a band of noise sweeps across and locks into the real
+ * characters. When the element leaves the viewport the same animation
+ * plays backwards (the text re-encodes), and it decodes again on return.
+ *
+ * - `gate="boot"`   — stay encoded until the boot intro finishes
+ * - `force`         — control decode state directly instead of the viewport
+ * - `segs`          — multiple styled segments animated as one stream
+ * - `glyph`         — "display" (blocky, headings) | "text" (narrow, body)
  */
-export function DecodeText({
+export function D({
   text,
+  segs,
   className,
-  speed = 2,
+  delay = 0,
+  gate,
+  force,
+  glyph,
 }: {
-  text: string;
+  text?: string;
+  segs?: DecodeSeg[];
   className?: string;
-  speed?: number;
+  delay?: number;
+  gate?: "boot";
+  force?: boolean;
+  glyph?: GlyphSet;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const itemRef = useRef<DecodeItem | null>(null);
+  const segments: DecodeSeg[] =
+    segs ?? (text !== undefined ? [{ text }] : []);
+  const segKey = segments.map((s) => s.text).join(" ");
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      el.textContent = text;
-      return;
+  useIsoLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return; // keep the SSR text as-is
     }
-
-    let raf = 0;
-    let frame = 0;
-    const totalFrames = text.length * speed + 14;
-
-    const run = () => {
-      frame += 1;
-      let out = "";
-      for (let i = 0; i < text.length; i++) {
-        const revealAt = i * speed + 8;
-        if (text[i] === " ") {
-          out += " ";
-        } else if (frame >= revealAt) {
-          out += text[i];
-        } else if (frame >= revealAt - 10) {
-          out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        } else {
-          out += " ";
-        }
-      }
-      el.textContent = out;
-      if (frame < totalFrames) {
-        raf = requestAnimationFrame(run);
-      } else {
-        el.textContent = text;
-      }
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          io.disconnect();
-          raf = requestAnimationFrame(run);
-        }
-      },
-      { threshold: 0.35 }
+    const spans = Array.from(
+      root.querySelectorAll<HTMLSpanElement>("[data-seg]")
     );
-    io.observe(el);
-
+    if (spans.length === 0) return;
+    itemRef.current = createDecodeItem(root, spans, segments, {
+      delay,
+      gateBoot: gate === "boot",
+      force: typeof force === "boolean" ? force : null,
+      glyph,
+    });
     return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
+      if (itemRef.current) destroyDecodeItem(itemRef.current);
+      itemRef.current = null;
     };
-  }, [text, speed]);
+  }, []);
 
+  useIsoLayoutEffect(() => {
+    if (!itemRef.current) return;
+    updateDecodeItem(itemRef.current, {
+      segs: segments,
+      delay,
+      force: typeof force === "boolean" ? force : null,
+    });
+  }, [segKey, delay, force]);
+
+  const full = segments.map((s) => s.text).join("");
   return (
-    <span ref={ref} className={className} aria-label={text}>
-      {text}
+    <span ref={rootRef} className={className} aria-label={full}>
+      {segments.map((s, i) => (
+        <span key={i} data-seg aria-hidden="true" className={s.className}>
+          {s.text}
+        </span>
+      ))}
     </span>
   );
 }

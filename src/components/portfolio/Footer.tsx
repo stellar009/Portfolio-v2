@@ -1,6 +1,7 @@
 "use client";
 
 import { RegMarks } from "./hud";
+import { D } from "./DecodeText";
 import { operative } from "./data";
 
 export function Footer() {
@@ -8,11 +9,11 @@ export function Footer() {
     <footer className="mt-auto border-t border-line bg-ink">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-8">
         <div className="flex items-center gap-3">
-          <span className="flex h-7 w-7 items-center justify-center bg-ember font-mono text-[10px] font-bold tracking-tighter text-ink">
+          <span className="flex h-7 w-7 items-center justify-center bg-cryo font-mono text-[10px] font-bold tracking-tighter text-ink">
             DV
           </span>
           <span className="font-mono text-[10px] tracking-[0.22em] text-fog-faint">
-            © 2026 {operative.first} {operative.last} — BUILT WITH NEXT.JS
+            <D text={`© 2026 ${operative.first} ${operative.last} — BUILT WITH NEXT.JS`} />
           </span>
         </div>
 
@@ -21,17 +22,17 @@ export function Footer() {
             href="https://stellar009-portfolio.netlify.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10px] tracking-[0.22em] text-fog-faint transition-colors hover:text-ember"
+            className="font-mono text-[10px] tracking-[0.22em] text-fog-faint transition-colors hover:text-cryo"
           >
-            V1 ARCHIVE ↗
+            <D text="V1 ARCHIVE ↗" />
           </a>
           <RegMarks />
           <a
             href="#top"
             data-cursor-label="TOP"
-            className="font-mono text-[10px] tracking-[0.22em] text-fog-dim transition-colors hover:text-ember"
+            className="font-mono text-[10px] tracking-[0.22em] text-fog-dim transition-colors hover:text-cryo"
           >
-            ▲ BACK TO TOP
+            <D text="▲ BACK TO TOP" delay={100} />
           </a>
         </div>
       </div>

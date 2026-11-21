@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { clsx } from "clsx";
+import { D } from "./DecodeText";
 import { navItems, operative } from "./data";
 
 export function Nav() {
@@ -68,7 +69,7 @@ export function Nav() {
         {/* scroll progress */}
         <div
           aria-hidden
-          className="absolute inset-x-0 top-0 h-[2px] origin-left bg-ember"
+          className="absolute inset-x-0 top-0 h-[2px] origin-left bg-cryo"
           ref={progressRef}
           style={{ transform: "scaleX(0)" }}
         />
@@ -80,43 +81,47 @@ export function Nav() {
             className="group flex items-center gap-3"
             aria-label="Back to top — Dheeraj Vishwakarma"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center bg-ember">
+            <span className="relative flex h-9 w-9 items-center justify-center bg-cryo">
               <span className="font-mono text-[13px] font-bold tracking-tighter text-ink">
                 DV
               </span>
-              <span className="absolute -left-[3px] -top-[3px] h-[6px] w-[6px] border-l-2 border-t-2 border-ember" />
-              <span className="absolute -bottom-[3px] -right-[3px] h-[6px] w-[6px] border-b-2 border-r-2 border-ember" />
+              <span className="absolute -left-[3px] -top-[3px] h-[6px] w-[6px] border-l-2 border-t-2 border-cryo" />
+              <span className="absolute -bottom-[3px] -right-[3px] h-[6px] w-[6px] border-b-2 border-r-2 border-cryo" />
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="type-wide block font-display text-[13px] font-bold uppercase tracking-[0.14em] text-fog">
-                {operative.first} {operative.last}
+                <D
+                  text={`${operative.first} ${operative.last}`}
+                  gate="boot"
+                  delay={120}
+                />
               </span>
               <span className="block font-mono text-[9px] tracking-[0.3em] text-fog-dim">
-                {operative.role}
+                <D text={operative.role} gate="boot" delay={200} />
               </span>
             </span>
           </a>
 
           {/* desktop links */}
           <nav aria-label="Sections" className="hidden items-center gap-6 lg:flex">
-            {navItems.map((item) => (
+            {navItems.map((item, i) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 className={clsx(
                   "group relative py-1 font-mono text-[11px] tracking-[0.18em] transition-colors",
                   active === item.id
-                    ? "text-ember"
+                    ? "text-cryo"
                     : "text-fog-dim hover:text-fog"
                 )}
               >
-                <span className="mr-1 text-[9px] text-fog-faint group-hover:text-ember/70">
+                <span className="mr-1 text-[9px] text-fog-faint group-hover:text-cryo/70">
                   {item.index}
                 </span>
-                {item.label}
+                <D text={item.label} gate="boot" delay={260 + i * 60} />
                 <span
                   className={clsx(
-                    "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-ember transition-transform duration-300",
+                    "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-cryo transition-transform duration-300",
                     active === item.id ? "scale-x-100" : "scale-x-0"
                   )}
                 />
@@ -124,11 +129,11 @@ export function Nav() {
             ))}
             <a
               href={operative.resumePdf}
-              download="Dheeraj_Vishwakarma_Resume.pdf"
+              download="Dheeraj_Vishwakarma_Resume_GameDeveloper.pdf"
               data-cursor-label="SAVE"
-              className="ml-2 border border-ember px-3.5 py-2 font-mono text-[11px] font-bold tracking-[0.18em] text-ember transition-colors hover:bg-ember hover:text-ink"
+              className="ml-2 border border-cryo px-3.5 py-2 font-mono text-[11px] font-bold tracking-[0.18em] text-cryo transition-colors hover:bg-cryo hover:text-ink"
             >
-              RESUME.PDF
+              <D text="RESUME.PDF" gate="boot" delay={620} />
             </a>
           </nav>
 
@@ -167,9 +172,13 @@ export function Nav() {
               )}
               style={{ transitionDelay: open ? `${80 + i * 60}ms` : "0ms" }}
             >
-              <span className="font-mono text-xs text-ember">{item.index}</span>
-              <span className="type-display font-display text-3xl font-black uppercase tracking-tight text-fog group-hover:text-ember">
-                {item.label}
+              <span className="font-mono text-xs text-cryo">{item.index}</span>
+              <span className="type-display font-display text-3xl font-black uppercase tracking-tight text-fog group-hover:text-cryo">
+                <D
+                  text={item.label}
+                  force={open}
+                  delay={80 + i * 60}
+                />
               </span>
             </a>
           ))}
@@ -183,13 +192,13 @@ export function Nav() {
         >
           <a
             href={operative.resumePdf}
-            download="Dheeraj_Vishwakarma_Resume.pdf"
-            className="flex items-center justify-center border border-ember py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-ember"
+            download="Dheeraj_Vishwakarma_Resume_GameDeveloper.pdf"
+            className="flex items-center justify-center border border-cryo py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-cryo"
           >
-            ▶ DOWNLOAD RESUME.PDF
+            <D text="▶ DOWNLOAD RESUME.PDF" force={open} delay={420} />
           </a>
           <p className="text-center font-mono text-[10px] tracking-[0.3em] text-fog-faint">
-            {operative.status}
+            <D text={operative.status} force={open} delay={480} />
           </p>
         </div>
       </div>

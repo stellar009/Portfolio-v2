@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import { bootLines, operative } from "./data";
 
-const EMBER = "#f26a1b";
-const LINE_OFF = "#26272c";
+const CRYO = "#35d5f2";
+const LINE_OFF = "#1a2634";
 
 /**
  * Endfield-style boot overlay. Shows once per session,
@@ -73,11 +73,11 @@ export function BootIntro() {
       lineEls.forEach((el, i) => {
         const on = i < visible;
         el.style.display = on ? "block" : "none";
-        el.style.color = on && i === visible - 1 ? EMBER : "";
+        el.style.color = on && i === visible - 1 ? CRYO : "";
       });
       dotEls.forEach((el, i) => {
         el.style.backgroundColor =
-          i < Math.round((pct / 100) * dotEls.length) ? EMBER : LINE_OFF;
+          i < Math.round((pct / 100) * dotEls.length) ? CRYO : LINE_OFF;
       });
     };
 
@@ -115,12 +115,12 @@ export function BootIntro() {
       <div className="w-[min(480px,86vw)]">
         {/* logo mark */}
         <div className="flex items-center gap-3">
-          <div className="relative flex h-11 w-11 items-center justify-center border border-ember">
-            <span className="absolute -left-[3px] -top-[3px] h-2 w-2 border-l-2 border-t-2 border-ember" />
-            <span className="absolute -right-[3px] -top-[3px] h-2 w-2 border-r-2 border-t-2 border-ember" />
-            <span className="absolute -bottom-[3px] -left-[3px] h-2 w-2 border-b-2 border-l-2 border-ember" />
-            <span className="absolute -bottom-[3px] -right-[3px] h-2 w-2 border-b-2 border-r-2 border-ember" />
-            <span className="font-mono text-sm font-bold tracking-tighter text-ember">
+          <div className="relative flex h-11 w-11 items-center justify-center border border-cryo">
+            <span className="absolute -left-[3px] -top-[3px] h-2 w-2 border-l-2 border-t-2 border-cryo" />
+            <span className="absolute -right-[3px] -top-[3px] h-2 w-2 border-r-2 border-t-2 border-cryo" />
+            <span className="absolute -bottom-[3px] -left-[3px] h-2 w-2 border-b-2 border-l-2 border-cryo" />
+            <span className="absolute -bottom-[3px] -right-[3px] h-2 w-2 border-b-2 border-r-2 border-cryo" />
+            <span className="font-mono text-sm font-bold tracking-tighter text-cryo">
               DV
             </span>
           </div>
@@ -138,14 +138,14 @@ export function BootIntro() {
         <div className="mt-10">
           <div className="flex items-end justify-between font-mono text-[10px] tracking-[0.25em] text-fog-dim">
             <span>LOADING</span>
-            <span className="text-ember" ref={pctRef}>
+            <span className="text-cryo" ref={pctRef}>
               000%
             </span>
           </div>
           <div className="mt-2 h-[5px] w-full border border-line-strong bg-panel">
             <div
               ref={barRef}
-              className="h-full bg-ember"
+              className="h-full bg-cryo"
               style={{ width: "0%" }}
             />
           </div>
@@ -171,7 +171,7 @@ export function BootIntro() {
               {line}
             </div>
           ))}
-          <span className="anim-blink inline-block h-3 w-[7px] translate-y-[2px] bg-ember" />
+          <span className="anim-blink inline-block h-3 w-[7px] translate-y-[2px] bg-cryo" />
         </div>
       </div>
     </div>

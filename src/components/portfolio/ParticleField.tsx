@@ -8,7 +8,7 @@ interface Particle {
   vx: number;
   vy: number;
   r: number;
-  amber: boolean;
+  cryo: boolean;
 }
 
 /**
@@ -48,7 +48,7 @@ export function ParticleField({ className }: { className?: string }) {
         vx: (Math.random() - 0.5) * 0.22,
         vy: (Math.random() - 0.5) * 0.22 - 0.05,
         r: Math.random() * 1.4 + 0.6,
-        amber: Math.random() < 0.22,
+        cryo: Math.random() < 0.22,
       }));
     };
 
@@ -62,9 +62,9 @@ export function ParticleField({ className }: { className?: string }) {
         if (p.x > w + 4) p.x = -4;
         if (p.y < -4) p.y = h + 4;
         if (p.y > h + 4) p.y = -4;
-        ctx.fillStyle = p.amber
-          ? "rgba(242,106,27,0.65)"
-          : "rgba(237,237,233,0.28)";
+        ctx.fillStyle = p.cryo
+          ? "rgba(53,213,242,0.65)"
+          : "rgba(233,241,245,0.3)";
         ctx.fillRect(p.x, p.y, p.r, p.r);
       }
 
@@ -78,7 +78,7 @@ export function ParticleField({ className }: { className?: string }) {
           const d2 = dx * dx + dy * dy;
           if (d2 < 8100) {
             const alpha = (1 - Math.sqrt(d2) / 90) * 0.07;
-            ctx.strokeStyle = `rgba(237,237,233,${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(233,241,245,${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
