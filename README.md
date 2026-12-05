@@ -4,6 +4,8 @@
 > `> RETRIEVING MISSION LOG [3 FILES]`
 > `> ACCESS GRANTED — WELCOME, OPERATOR`
 
+**Live:** [stellar009-portfolio-v2.netlify.app](https://stellar009-portfolio-v2.netlify.app)
+
 My personal portfolio, rebuilt as a sci-fi terminal: it boots like a machine, reads like a mission dossier, and still works on a phone. I'm **Dheeraj Vishwakarma** (stellar009) — a Unity game developer focused on performance optimization and technical art (URP/HDRP, Shader Graph, WebGL). This is v2 of my portfolio; [v1 is still online here](https://stellar009-portfolio.netlify.app).
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
@@ -12,6 +14,7 @@ My personal portfolio, rebuilt as a sci-fi terminal: it boots like a machine, re
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-1.3-F472B6?logo=bun&logoColor=white)
+[![Deployed on Netlify](https://img.shields.io/badge/deployed_on-Netlify-00C7B7?logo=netlify&logoColor=white)](https://stellar009-portfolio-v2.netlify.app)
 
 ## Overview
 
